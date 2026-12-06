@@ -1,12 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl =
-  import.meta.env.VITE_SUPABASE_URL ||
-  'https://ruyvbrrxyvhdngzzvcpa.supabase.co';
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim().replace(/^["']|["']$/g, '');
+const rawKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim().replace(/^["']|["']$/g, '');
 
-const supabaseAnonKey =
-  import.meta.env.VITE_SUPABASE_ANON_KEY ||
-  'sb_publishable_aaIfE-pUJ0XBPnQh0oZnjg_P-C9Qesx';
+const supabaseUrl = rawUrl.startsWith('https://')
+  ? rawUrl
+  : 'https://ruyvbrrxyvhdngzzvcpa.supabase.co';
+
+const supabaseAnonKey = rawKey || 'sb_publishable_aaIfE-pUJ0XBPnQh0oZnjg_P-C9Qesx';
 
 export const isDemoMode = !supabaseUrl || !supabaseAnonKey;
 
