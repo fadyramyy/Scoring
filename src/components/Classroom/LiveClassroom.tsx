@@ -23,12 +23,14 @@ import {
   Star,
   Search,
   Trophy,
+  Dices,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { ScoreAnimationOverlay } from './ScoreAnimation';
 import { AddLateStudentModal } from './AddLateStudentModal';
 import { CustomScoreModal } from './CustomScoreModal';
 import { RewardWheelModal } from './RewardWheelModal';
+import { StudentWheelModal } from './StudentWheelModal';
 
 interface LiveClassroomProps {
   currentClass: Class;
@@ -49,6 +51,7 @@ export const LiveClassroom: React.FC<LiveClassroomProps> = ({
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [showAddLateModal, setShowAddLateModal] = useState<boolean>(false);
   const [showWheelModal, setShowWheelModal] = useState<boolean>(false);
+  const [showStudentWheelModal, setShowStudentWheelModal] = useState<boolean>(false);
   const [customScoreStudent, setCustomScoreStudent] = useState<Student | null>(null);
   const [bubbles, setBubbles] = useState<ScoreAnimationBubble[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -300,6 +303,15 @@ export const LiveClassroom: React.FC<LiveClassroomProps> = ({
 
           <button
             type="button"
+            onClick={() => setShowStudentWheelModal(true)}
+            className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold rounded-2xl text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-md shadow-emerald-500/25 tactile-btn cursor-pointer"
+          >
+            <Dices className="w-4 h-4 text-white" />
+            <span>STUDENT WHEEL 🎯</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowAddLateModal(true)}
             className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-2xl text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-md shadow-indigo-500/20 tactile-btn cursor-pointer"
           >
@@ -504,6 +516,14 @@ export const LiveClassroom: React.FC<LiveClassroomProps> = ({
           classId={currentClass.id}
           className={currentClass.name}
           onClose={() => setShowWheelModal(false)}
+        />
+      )}
+
+      {showStudentWheelModal && (
+        <StudentWheelModal
+          presentStudents={presentStudents}
+          className={currentClass.name}
+          onClose={() => setShowStudentWheelModal(false)}
         />
       )}
     </div>
